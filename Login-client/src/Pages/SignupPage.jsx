@@ -1,7 +1,11 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import axios from "axios";
+import {useNavigate} from "react-router-dom"
 
 export default function SignupPage() {
+
+  const navigate = useNavigate()
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -32,6 +36,7 @@ export default function SignupPage() {
         password: "",
       });
       isSubmitted(true);
+      setTimeout(() => navigate('/login'),3000)
     } catch (err) {
       console.log("Error Occured!! Try again later!!");
       isServerFailure(true);
@@ -51,7 +56,7 @@ export default function SignupPage() {
             role="alert"
           >
             <strong>Submitted!!</strong> Your account was created successfully!!
-            Proceed to login page.
+            Redirecting to the login page.
             <button
               type="button"
               className="btn-close"

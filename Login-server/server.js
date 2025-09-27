@@ -57,6 +57,34 @@ app.post("/user-signup", async (req, res) => {
 });
 
 //Login POST Route
+app.post("/user-login", async (req, res) => {
+  const { email, password } = req.body;
+  try {
+    // 1. Find the user by email
+    const user = await UserModel.findOne({ email: email });
+
+    // 2. If no user is found, send a 401 status
+    if (!user) {
+      return res.status(401).json({ message: "Invalid Credentials!" });
+    }
+
+    // 3. If a user is found, compare passwords
+    const isMatching = await bcrypt.compare(password, user.password);
+
+    if (isMatching) {
+      // Passwords match: send a 200 OK status
+      res.status(200).json({ name: user.name, message: "Login Successful!" });
+    } else {
+      // Passwords do not match: send a 401 status
+      res.status(401).json({ message: "Invalid Credentials!" });
+    }
+  } catch (err) {
+    console.log("Error in Database!!", err);
+    // Any other server error: send a 500 status
+    res.status(500).json({ message: "Error at backend, try again later!!" });
+  }
+});
+
 
 //Listening to PORT
 app.listen(process.env.PORT, (err) => {
